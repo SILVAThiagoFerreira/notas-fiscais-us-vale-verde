@@ -483,7 +483,9 @@ function monthlyGroups(data, valFn) {
 }
 
 function monthSeries(data) {
-  const months = monthlyGroups(data, (r) => r);
+  let months = monthlyGroups(data, (r) => r);
+  const year = document.getElementById("filter-year")?.value || "";
+  if (!/^\d{4}$/.test(year)) months = months.slice(-12);
   return {
     keys: months.map((m) => m.k),
     labels: months.map((m) => monthLabel(m.k)),
@@ -495,7 +497,7 @@ function monthSeries(data) {
 function shareLine(values, i) {
   const total = sum(values.map((v) => v || 0));
   if (!total) return null;
-  return `${fmtPct(pct(values[i] || 0, total))} do total do filtro`;
+  return `${fmtPct(pct(values[i] || 0, total))} do total exibido`;
 }
 function changeLines(values, i, fmt) {
   const out = [];

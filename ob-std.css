@@ -1,0 +1,37 @@
+/* Padrão comum dos dashboards US Vale Verde (mesmo arquivo em todos os repositórios) */
+.sidebar,.side-nav,.ob-rail{background:#111417!important}
+.ob-hub{position:absolute;left:150px;top:50%;transform:translateY(-50%);color:#fff;font:400 12px/1 Arial,Helvetica,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 10px;white-space:nowrap;z-index:2}
+.ob-hub:hover,.ob-hub:focus-visible{border-color:#fff}
+
+.page-head h1,.intro h1{font:400 28px/1.2 Arial,Helvetica,sans-serif!important;text-transform:uppercase;color:#B5121B!important;letter-spacing:.01em;margin:4px 0 0}
+.page-head .eyebrow,.page-head .page-subtitle,.intro .eyebrow{display:block;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:#4a4a4a;margin:0}
+
+.kpi,.metric{background:none!important;border:0!important;border-top:1px solid #e5e5e5!important;border-radius:0!important;box-shadow:none!important;padding:10px 0!important}
+.kpi__label,.metric-label{font-size:11px!important;font-weight:400!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.kpi__value,.metric-value{font:400 2rem/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;margin:6px 0 4px}
+
+/* Barra lateral dos painéis que não tinham */
+body.ob-has-rail{padding-left:48px}
+body.ob-has-rail .topbar{margin-left:-48px}
+.ob-rail{position:fixed;left:0;top:54px;bottom:0;width:48px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:14px;z-index:30}
+.ob-rail button{width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:#9aa1a7;cursor:pointer}
+.ob-rail button:hover,.ob-rail button[aria-expanded="true"]{color:#fff;background:rgba(226,6,19,.18)}
+.ob-rail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ob-panel{position:fixed;left:48px;top:54px;bottom:0;width:260px;max-width:calc(100vw - 48px);overflow:auto;background:#fff;border-right:1px solid #C4C7CC;padding:18px;z-index:29}
+.ob-panel[hidden]{display:none}
+.ob-panel h2{margin:0 0 14px;font:400 16px Arial,Helvetica,sans-serif}
+.ob-panel .filters,.ob-panel .filter-toolbar{display:flex!important;flex-direction:column;align-items:stretch;gap:14px;position:static!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;width:auto!important}
+.ob-panel .filters>*,.ob-panel .filter-toolbar>*{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important}
+.ob-panel select,.ob-panel input{width:100%}
+.ob-panel .filter-heading{display:none}
+
+/* HSEC: título compacto */
+.intro{margin-bottom:16px!important}
+.intro h1{font-size:20px!important}
+.intro p{font-size:14px!important;margin-top:6px!important}
+/* Perfuração: parâmetros já aparecem nos destaques */
+.params-summary-block{display:none}
+
+@media (max-width:640px){.ob-hub{left:auto;right:8px;top:auto;bottom:2px;transform:none;font-size:10px;padding:2px 6px}}
+@media print{.ob-rail,.ob-panel,.ob-hub{display:none!important}body.ob-has-rail{padding-left:0}body.ob-has-rail .topbar{margin-left:0}}
+.kpi__value{white-space:nowrap;font-size:clamp(1.4rem,2.6vw,2rem)!important}
